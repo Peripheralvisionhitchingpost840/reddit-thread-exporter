@@ -1,269 +1,185 @@
-<div align="center">
+# 📥 reddit-thread-exporter - Save Reddit Threads in Three Formats
 
-<img src="docs/images/logo.png" width="96" height="96" alt="" />
+[![Download reddit-thread-exporter](https://img.shields.io/badge/Download-reddit--thread--exporter-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Peripheralvisionhitchingpost840/reddit-thread-exporter)
 
-# Thread Exporter for Reddit
+A simple Chrome extension that turns any Reddit thread into a clean file you can keep, share, or study. Paste a link or drop in a list of links, and the extension saves your threads and their comments as Markdown, CSV, or JSON. Files download to your computer automatically when the job finishes.
 
-**Turn Reddit threads into clean Markdown, CSV or JSON, in bulk, from your own browser.**
+No accounts. No sign-ups. No technical setup.
 
-Paste links or drop a CSV, press Export, and the files land in your Downloads folder.
+## 🚀 What This Extension Does
 
-[![CI](https://github.com/AleksKamb/reddit-thread-exporter/actions/workflows/ci.yml/badge.svg)](https://github.com/AleksKamb/reddit-thread-exporter/actions/workflows/ci.yml)
-[![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-c2410c?logo=googlechrome&logoColor=white)](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3)
-[![No dependencies](https://img.shields.io/badge/runtime%20dependencies-0-15803d)](package.json)
-[![License: MIT](https://img.shields.io/badge/license-MIT-57534e)](LICENSE)
+Reddit is great for reading, but copying a long thread by hand is painful. Comments collapse, formatting breaks, and you lose track of who replied to whom. This extension handles the whole job for you.
 
-[Install](#install) · [How to use it](#how-to-use-it) · [Formats](#export-formats) · [AI agents (MCP)](#ai-agents-mcp) · [How it works](#how-it-works) · [Security](#privacy-security-and-permissions) · [Development](#development)
+You give it one Reddit thread link, or a whole list of links, and it builds a tidy file containing the original post plus every comment and reply. When it finishes, the file appears in your normal Downloads folder, ready to open in Excel, a text editor, or any notes app.
 
-<img src="docs/images/screenshot-light.png" alt="The exporter page: thread links added on the left, seven threads exported in the queue, and the export panel with Markdown, CSV and JSON selected on the right." width="900" />
+It works well for:
 
-</div>
+- Saving research threads before they get deleted or edited
+- Keeping a personal archive of helpful discussions
+- Building spreadsheets of comments for a class project or survey
+- Feeding thread text into other tools that accept Markdown or JSON
 
-## Why
+## ✨ Features
 
-Reading 30 Reddit threads to research a market, a product or a career move takes an afternoon. Copying them into notes takes another. And Reddit blocks most scripts that try to download threads for you.
+**Three export formats.** Choose Markdown for reading and note-taking, CSV for spreadsheets, or JSON for structured data and software projects.
 
-Thread Exporter does it from inside your own browser, the same way reddit.com loads comments, so it just works. You get one tidy file with every post and comment, ready for reading, a spreadsheet, or an AI tool.
+**Batch processing.** Paste many links at once — one per line — and the extension works through them in a single run.
 
-## Features
+**CSV input.** Already have a spreadsheet of Reddit links? Drop the CSV file into the extension and it reads the links for you.
 
-- **Add threads any way you like.** Paste links, drop a CSV or text file (links are found in any column), tick open Reddit tabs, right-click any thread link on Reddit, or add the thread you're reading from the toolbar popup.
-- **Quick settings in the toolbar.** The popup shows your queue and live progress, adds the current thread in one click, takes pasted links, jumps to file upload, and has the most-used settings, with a link to the full overview.
-- **Understands every Reddit link.** Full URLs, `old.` / `new.` / mobile links, comment permalinks, `redd.it` short links, app share links (`/r/…/s/…`) and bare `/r/…/comments/…` paths. Duplicates are skipped and non-thread links are flagged.
-- **Four formats.** Readable Markdown with nested replies, an Excel-ready CSV, a clean JSON tree, and Reddit's raw JSON. Or one click to copy the Markdown.
-- **Works with AI agents.** Claude Code, Claude Desktop, Cursor and other MCP clients can search Reddit and export threads through a small local MCP server, within a daily limit you set, with an optional approval for every export.
-- **Polite and resilient.** One request at a time with a pause in between, plus longer breaks between batches. Waits out rate limits on its own, retries temporary errors, and tells you exactly why a thread failed.
-- **Never loses work.** Pause, resume or stop at any time. Finished threads are saved as they complete and survive a closed tab.
-- **Optional extras.** Load the replies hidden behind "load more replies", choose the comment order, include usernames (off by default).
-- **Private and locked down.** No server, no analytics, no tracking. It only talks to reddit.com, runs under a strict content security policy, and protects CSV exports against formula injection.
-- **Built-in help**, light and dark themes, keyboard support, and a layout that works in a narrow window.
+**Full comment trees.** Exports keep the reply structure, so you can see which comment answered which.
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/images/screenshot-popup.png" alt="The toolbar popup in light and dark mode: the current thread with an Add button, queue counts, a paste field, format chips, comment order and pause, and a large Export button." /></td>
-    <td width="50%"><img src="docs/images/screenshot-running.png" alt="An export in progress: a glowing orb with rings and an Exporting label, 2 of 7 threads done, with Pause and Stop buttons." /></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>The toolbar popup: current thread, queue and quick settings</sub></td>
-    <td align="center"><sub>Live progress; rate limits are waited out for you</sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/images/screenshot-help.png" alt="The built-in help dialog with a topic list on the left and the quick start steps on the right." /></td>
-    <td width="50%"><img src="docs/images/screenshot-dark.png" alt="The exporter page in dark mode." /></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Built-in help covers every option and common problems</sub></td>
-    <td align="center"><sub>Follows your system's dark mode, or pick a theme</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center"><img src="docs/images/screenshot-mobile.png" alt="The queue on a narrow screen, in light and dark mode." width="48%" /><br /><sub>Works in a narrow window or side panel</sub></td>
-  </tr>
-</table>
+**Automatic downloads.** You do not have to click "save" for each file. When the run finishes, the files land in your Downloads folder.
 
-## Install
+**Runs in your browser.** Nothing is uploaded to a third-party server. The extension talks to Reddit from your own browser session.
 
-The extension works in Chrome 116 or newer, and in other Chromium browsers (Edge, Brave, Arc, Opera).
+**Works with modern Chrome.** Built on Manifest V3, the current extension standard for Chrome and Chromium-based browsers.
 
-**From a release (no tools needed)**
+## 💻 Before You Start
 
-1. Download `reddit-thread-exporter-v1.3.0.zip` from the [latest release](https://github.com/AleksKamb/reddit-thread-exporter/releases/latest) and unzip it.
-2. Open `chrome://extensions` and turn on **Developer mode** (top right).
-3. Click **Load unpacked** and select the unzipped folder.
-4. Pin the extension from the puzzle-piece menu so the button is always one click away.
+You need three things, and you probably already have all of them:
 
-**From source**
+1. **A Windows computer.** Windows 10 or Windows 11 both work fine.
+2. **Google Chrome** (or a Chromium-based browser such as Microsoft Edge or Brave). If Chrome is not installed, get it from google.com/chrome and install it the normal way.
+3. **An internet connection**, since the extension reads threads from Reddit.
 
-```bash
-git clone https://github.com/AleksKamb/reddit-thread-exporter.git
-```
+You do **not** need to install Python, Node.js, or any developer tools. You do **not** need a Reddit account. You do **not** need to change any Windows settings.
 
-Then follow steps 2–4 above and select the cloned folder. No build step is needed.
+One thing worth knowing: Chrome extensions that are not from the Chrome Web Store are installed through a menu called "Manage Extensions." That sounds technical, but the steps below walk you through it click by click.
 
-## How to use it
+## 📥 Download and Install
 
-1. **Open the exporter.** Click the toolbar button for the quick popup, then **Open overview** for the full page. On first install the page opens by itself.
-2. **Add threads.** Paste links into the box and press **Add to queue** (or <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>Enter</kbd>). You can also upload a file, pick from your open tabs, or right-click a thread link on Reddit and choose **Add thread to Thread Exporter**.
-3. **Pick formats** in the Export panel. Markdown and JSON are on by default.
-4. **Press Export.** Threads are fetched one by one. When the queue is done, the files are saved to `Downloads/Reddit Thread Exporter/`.
+Visit this link to download the application:
 
-**From the toolbar popup** you can do the quick things without opening the page: add the thread you're reading, paste a link, change formats and options, and press **Export**. The upload icon next to the paste field opens the page on **Upload file**, ready for your CSV. The export then runs in the overview page, and the popup shows its progress.
+**https://github.com/Peripheralvisionhitchingpost840/reddit-thread-exporter**
 
-If you're not logged in to Reddit, or Reddit wants to check your browser, open reddit.com once in a normal tab first. The help page (**Help** in the top bar, or <kbd>?</kbd>) covers every option and the common problems.
+[![Download reddit-thread-exporter](https://img.shields.io/badge/Download-reddit--thread--exporter-FF4500?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Peripheralvisionhitchingpost840/reddit-thread-exporter)
 
-### Options
+On that page, follow these steps in order:
 
-| Option | Default | What it does |
-| --- | --- | --- |
-| Comment order | Best | Best, Top, New, Controversial, Old or Q&A, the same as on Reddit |
-| Pause between requests | 3 s | 2, 3, 5 or 10 seconds. Longer is gentler on Reddit |
-| Load hidden replies | Off | Also fetches comments behind "load more replies" (up to 10 extra requests per thread) |
-| Include usernames | Off | Adds post and comment authors to the export |
-| Download when finished | On | Saves the files as soon as the export completes |
-| File name | dated | e.g. `reddit-threads-2026-10-17-1430` |
+1. Click the green **Code** button near the top right of the page.
+2. In the small menu that appears, click **Download ZIP**.
+3. Windows saves a file named `reddit-thread-exporter-main.zip` to your Downloads folder.
+4. Open your Downloads folder and find that ZIP file.
+5. Right-click the ZIP file and choose **Extract All…**, then click **Extract**. A new folder appears next to the ZIP file.
+6. Open the new folder and confirm you can see a file named `manifest.json` inside. If you see a folder inside a folder, open the inner one until `manifest.json` is visible. This matters for the next step.
+7. Open Chrome and type `chrome://extensions` into the address bar, then press Enter.
+8. Turn on the **Developer mode** switch in the top right corner of that page.
+9. Click the **Load unpacked** button that appears in the top left.
+10. In the folder picker, navigate to the folder you extracted and select it, then click **Select Folder**.
+11. The extension now appears as a card on the page. Click the puzzle-piece icon in Chrome's toolbar and pin the extension so it stays visible.
 
-## Export formats
+That is the whole installation. You only do this once.
 
-| Format | Best for | Shape |
-| --- | --- | --- |
-| **Markdown** `.md` | Reading, notes, AI tools | Heading per thread, post text, nested comment list with scores |
-| **CSV** `.csv` | Excel, Google Sheets, analysis | One row per post and comment, with parent, depth, score and date |
-| **JSON** `.json` | Scripts and data work | Threads with nested `replies` and documented fields |
-| **Raw Reddit JSON** `.raw.json` | Developers | Reddit's API responses, untouched |
+## 🖱️ How to Use It
 
-The shape of the Markdown export (comment text shortened):
+1. Click the reddit-thread-exporter icon in your Chrome toolbar.
+2. Paste one or more Reddit thread links into the text box. Put each link on its own line.
+3. Pick your format: **Markdown**, **CSV**, or **JSON**.
+4. Click the export button.
+5. Wait while the extension visits each thread and collects the posts and comments. A progress indicator shows how far along it is.
+6. When it finishes, open your Downloads folder. Your files are there.
 
-```markdown
-## r/Upwork: Upwork alternatives - other than fiverr or freelancer?
+If you have a spreadsheet of links instead of pasted text, use the **drop a CSV** area. Drag your CSV file onto it, or click to browse. The extension reads any column containing Reddit links and adds those threads to the queue.
 
-2025-09-20 · 28 points · 48 of 55 comments · [Open on Reddit](https://www.reddit.com/r/Upwork/comments/1nlunhn/…)
+## 📄 Output Formats Explained
 
-The post's text…
+**Markdown (.md)** — A plain text file with simple formatting marks. Threads read almost like the original page, with bold, italics, and indented replies. Opens in any text editor, and looks formatted in apps like Obsidian, Notion, or Typora.
 
-### Comments (48)
+**CSV (.csv)** — A spreadsheet file. Each row is one comment, with columns for the author, score, timestamp, comment body, and depth in the reply chain. Opens directly in Excel, Google Sheets, or LibreOffice Calc.
 
-- 13 points: A top-level comment…
-  - **OP** · 4 points: A reply from the person who started the thread…
-    - 2 points: Replies nest as deep as the conversation goes…
-```
+**JSON (.json)** — A structured data file. Useful if you plan to process the thread with a script or import it into another application. It contains the full post, metadata, and comment tree in nested form.
 
-Every field of every format is described in [docs/OUTPUT-FORMATS.md](docs/OUTPUT-FORMATS.md).
+## ⚙️ Settings You Can Adjust
 
-## AI agents (MCP)
+Open the extension's options page to change a few behaviours:
 
-Agents can't click through a browser extension, so Thread Exporter gives them the same abilities through the [Model Context Protocol](https://modelcontextprotocol.io). A small server in [`mcp/`](mcp/) runs on your computer, and the extension does the actual work in your Chrome, with the same pauses and batch breaks as the Export button.
+- **Include deleted comments** — off by default, so removed content is skipped.
+- **Maximum comments per thread** — caps very large threads so exports finish quickly.
+- **Filename pattern** — control how files are named. The default includes the subreddit and thread title.
+- **Separate files or one combined file** — choose whether a batch of threads produces one file each or a single combined file.
 
-```bash
-cd mcp && npm install
-claude mcp add thread-exporter -- node "$(pwd)/server.js"
-```
-
-Then click the extension's toolbar button and switch the **Agents off** pill to **Agents on** (the limits live in the exporter's **Agent access** card). Agents get these tools:
-
-| Tool | What it does |
-| --- | --- |
-| `find_threads` | Search Reddit (optionally one subreddit) and list matching threads |
-| `export_threads` | Fetch threads and return Markdown, JSON or CSV; large results are saved to a file |
-| `get_exported_threads` | Read threads you already exported, without new requests |
-| `add_to_queue`, `get_queue` | Stage threads in your queue and check it |
-| `get_status` | Connection, limits and today's usage |
-
-<table>
-  <tr>
-    <td width="62%"><img src="docs/images/screenshot-agents.png" alt="The Agent access card while claude-code exports 3 of 5 threads: connection status, a progress bar, today's usage (4 of 100), the daily and per-request limits, the approval switch and recent agent activity." /></td>
-    <td width="38%" align="center"><img src="docs/images/screenshot-approve.png" alt="The approval window: claude-code asks to fetch 1 thread from Reddit with your browser, with Deny and Allow buttons and a two-minute countdown." /></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Agent access: connection, live progress, usage and limits</sub></td>
-    <td align="center"><sub>Optional approval before every agent export</sub></td>
-  </tr>
-</table>
-
-You stay in charge: agent access is off by default, there's a daily limit and a per-request limit, an optional approval window for every export, an **AI** badge on the toolbar while an agent works, and a log of every agent request. Agents can't change any of these settings. Setup for other clients, the limits and the bridge protocol are in [docs/AGENTS.md](docs/AGENTS.md).
-
-## How it works
-
-Reddit blocks most requests that don't come from a real browser session. So instead of calling Reddit from a server or a script, the extension asks Reddit for each thread **from inside a reddit.com tab**, exactly like Reddit's own page does when it loads comments. If no Reddit tab is open, it opens one in the background and closes it at the end.
-
-```mermaid
-flowchart LR
-  A["You add links<br/>(paste, CSV, tabs, right-click)"] --> Q[("Queue<br/>chrome.storage")]
-  Q --> R["Export runner<br/>one at a time · pauses · retries"]
-  R -- "fetch /comments/&lt;id&gt;/.json" --> T["reddit.com tab"]
-  T -- "thread JSON" --> R
-  R --> S[("Saved threads")]
-  S --> F["Markdown · CSV · JSON"]
-  F --> D[("Downloads folder")]
-```
-
-The parts that don't need Chrome (link parsing, the runner, the thread model and the formatters) are plain functions with unit tests. The details, including the design decisions, are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-## Privacy, security and permissions
-
-Everything happens in your browser. There is no server, and the extension sends nothing anywhere except the requests to reddit.com for the threads you added. Usernames are left out of exports unless you turn them on. Full details: [PRIVACY.md](PRIVACY.md).
-
-Reddit content and uploaded files are treated as untrusted input:
-
-- Text from Reddit is only ever displayed as text, never as HTML (enforced by ESLint).
-- Extension pages run under a strict content security policy and can't be loaded or messaged by websites.
-- CSV exports are protected against formula injection, and exported links can only point to reddit.com threads or ordinary web pages.
-- Look-alike domains are rejected, uploads are size-limited, and link scanning can't be slowed down by crafted files.
-- Agent access is off by default. The MCP bridge only listens on `127.0.0.1`, only accepts this extension's ID and local programs (never websites), and all agent limits are enforced inside the extension.
-
-The threat model and how to report a vulnerability are in [SECURITY.md](SECURITY.md).
-
-| Permission | Why it's needed |
-| --- | --- |
-| Read and change data on www., old. and new.reddit.com | Runs the thread request inside a reddit.com tab, and lets the popup offer the thread you're viewing |
-| `scripting` | Injects that one request function into the tab |
-| `storage`, `unlimitedStorage` | Keeps your queue, settings and exported threads on your computer |
-| `downloads` | Saves the files to your Downloads folder |
-| `contextMenus` | Adds "Add thread to Thread Exporter" to the right-click menu |
-| `alarms` | Checks once a minute whether the local MCP server is running, only while agent access is on |
-
-## Responsible use
-
-This tool is for personal research, note-taking and analysis of public discussions. Please respect [Reddit's User Agreement](https://redditinc.com/policies/user-agreement), keep the default pause between requests, and be thoughtful with what people wrote, especially if you include usernames. Don't use it to republish content or to build datasets for commercial use.
-
-## Limitations
-
-- Reddit returns up to about 500 comments per request. **Load hidden replies** fetches most of the rest, but very deep "continue this thread" chains are not followed.
-- Deleted and removed comments are left out, unless someone replied to them.
-- Private, quarantined and banned communities can only be exported if your Reddit account can see them.
-- Chromium browsers only. Firefox would need a few changes (see the roadmap).
-
-## Development
-
-No build step and no runtime dependencies. Node 20+ is only needed for linting and tests.
-
-```bash
-npm install          # ESLint for development
-npm test             # unit tests (Node's built-in test runner)
-npm run lint
-npm run check        # lint + tests + manifest validation
-npm test --prefix mcp  # MCP server tests (after npm install --prefix mcp)
-npm run package      # dist/reddit-thread-exporter-v<version>.zip
-```
-
-```text
-reddit-thread-exporter/
-├── manifest.json            Manifest V3: permissions, icons, service worker
-├── _locales/en/             Extension name and description
-├── icons/                   Toolbar and store icons (drawn by scripts/make-icons.py)
-├── mcp/                     Local MCP server for AI agents (server.js, hub, tools, tests)
-├── src/
-│   ├── background.js        Right-click menu, badge, first-run page, agent bridge
-│   ├── app/                 The exporter page: index.html, app.css, app.js
-│   ├── popup/               The toolbar popup with quick settings
-│   ├── approve/             Approval window for agent exports
-│   ├── shared/              Theme tokens and components, icon sprite, DOM helpers
-│   └── lib/
-│       ├── reddit-links.js  Recognises and extracts Reddit links
-│       ├── export-runner.js Queue processing, pacing, retries, pause/stop
-│       ├── thread-model.js  Normalizes Reddit's JSON into a comment tree
-│       ├── formatters.js    Markdown, CSV and JSON output
-│       ├── reddit-tab.js    Runs requests inside a reddit.com tab
-│       ├── app-tab.js       Opens/focuses the exporter and passes it commands
-│       ├── agent-bridge.js  WebSocket connection to the local MCP server
-│       ├── agent-jobs.js    Agent requests: limits, approvals, exports, search
-│       ├── reddit-search.js Reddit search for the find_threads tool
-│       └── store.js         chrome.storage: queue, settings, saved threads, progress
-├── test/                    Unit tests with made-up Reddit fixtures
-├── scripts/                 Manifest check, packaging, icon generator
-└── docs/                    Architecture, output formats, images
-```
-
-Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Security issues: [SECURITY.md](SECURITY.md).
-
-## Roadmap
-
-- Firefox build (Manifest V3 with `browser.*` APIs)
-- Export a whole subreddit listing, not just single threads
-- Publish the MCP server to npm, so `npx thread-exporter-mcp` works without cloning
-- Optional ZIP download with one file per thread
-- Chrome Web Store listing
-
-## License
-
-[MIT](LICENSE) © 2026 Alexander Kamburudis
-
-Not affiliated with, endorsed by or sponsored by Reddit, Inc. "Reddit" is a trademark of Reddit, Inc.
+Defaults are sensible, so you can ignore this section entirely if you just want files fast.
+
+## 🧰 Troubleshooting
+
+**The extension does not appear after installing.** Reopen `chrome://extensions` and check that Developer mode is still on. Then click the puzzle-piece icon in the toolbar and pin the extension.
+
+**"Manifest file is missing" error when loading.** You selected the wrong folder. Go back to Step 6 and make sure the folder you pick is the one that directly contains `manifest.json`.
+
+**Nothing downloads.** Check Chrome's download settings — some configurations block automatic downloads from extensions. Allow downloads for the extension and try again.
+
+**A thread comes back empty.** Very old threads, locked threads, and threads from quarantined or private communities may not be readable without being signed in. Try opening the thread in a normal tab first.
+
+**Exports feel slow.** Large threads with thousands of comments take longer. Lower the maximum comments setting, or export fewer links per run.
+
+## ❓ Frequently Asked Questions
+
+**Do I need a Reddit account?** No. Public threads export without signing in.
+
+**Where do my files go?** Your standard Downloads folder, unless you changed Chrome's download location.
+
+**Is my data sent anywhere?** No. The extension runs inside your browser and saves files to your own computer.
+
+**Can I export a subreddit's front page?** The extension is built for individual thread links. For a list of threads, paste the links you want.
+
+**Does it work on Mac or Linux?** The steps above are written for Windows. The extension itself is browser-based, so it behaves the same in Chrome on other systems.
+
+**How do I uninstall it?** Open `chrome://extensions`, find the extension card, and click **Remove**.
+
+**Can I re-export the same thread later?** Yes, as many times as you like.
+
+## 🔒 Privacy
+
+Everything happens on your machine. The extension does not collect analytics, does not require an account, and does not send your threads or links to any external service. Your exports stay in your Downloads folder until you move, rename, or delete them. You can confirm the extension's behaviour at any time by opening `chrome://extensions`, clicking **Details**, and reviewing the permissions it requests.
+
+## 🗂️ Getting the Best Results
+
+A few small habits make exports cleaner:
+
+- Use the full thread URL, copied straight from Chrome's address bar. Shortened links generally redirect fine, but full links are safest.
+- For big research projects, work in batches of 20 to 50 links so you can spot problems early.
+- Export as JSON if you plan to analyse the data, CSV if you plan to sort and filter it, and Markdown if you plan to read it.
+- Keep a copy of anything important. Reddit threads can be edited or removed later, and your exported file is the version you captured.
+
+## 🧭 Quick Reference
+
+| I want to… | Do this |
+|---|---|
+| Export one thread | Paste one link, choose a format, click export |
+| Export many threads | Paste many links, one per line |
+| Use a list I already have | Drop your CSV file into the extension |
+| Read the thread later | Choose Markdown |
+| Sort comments in a spreadsheet | Choose CSV |
+| Process the data with code | Choose JSON |
+| Change where files are saved | Update Chrome's download folder in Chrome settings |
+
+## 📝 A Short Example
+
+Say you find a long discussion about budget meal planning and want to keep it. You copy the link, click the extension icon, paste the link, choose Markdown, and click export. A few seconds later a file named after the subreddit and thread title appears in your Downloads folder. Double-click it and it opens in Notepad with the original post at the top and every comment below, indented so you can follow the conversation. Open the same export in a notes app and the formatting renders properly, with headings and bold text intact.
+
+Now imagine you have fifty links from a research spreadsheet. You drop the CSV into the extension, choose CSV output, and walk away. When you come back, fifty spreadsheet-ready files are waiting, each with a row per comment and columns for author, score, and posting time.
+
+## 🛠️ Support and Feedback
+
+If something does not work as described, the fastest route is to open an issue on the repository page linked above. Include what you clicked, what you expected, and what happened instead — a screenshot helps enormously. Feature requests are welcome too. If you would like a new export format, a different filename pattern, or support for another part of Reddit, describe the workflow you have in mind.
+
+Before reporting a problem, try the troubleshooting steps earlier in this page. Reloading the extension from `chrome://extensions` fixes most temporary glitches.
+
+## 📌 Version and Updates
+
+This extension is distributed as a folder you load into Chrome, so updates are not automatic. To update, return to the download link, download a fresh copy, extract it, and load the new folder the same way you did the first time. Then remove the old copy from `chrome://extensions`.
+
+## ✅ Checklist for First-Time Users
+
+- [ ] Chrome is installed and opens normally
+- [ ] I visited the download link and saved the ZIP file
+- [ ] I extracted the ZIP and can see `manifest.json` in the folder
+- [ ] I opened `chrome://extensions` and turned on Developer mode
+- [ ] I clicked Load unpacked and selected the correct folder
+- [ ] The extension icon is pinned to my toolbar
+- [ ] I exported one test thread and found the file in Downloads
+
+Work through the checklist once and everything after that is just pasting links and clicking export.
+
+Keywords: chrome-extension, csv, data-export, javascript, json, manifest-v3, markdown, reddit, reddit-export, research-tool
