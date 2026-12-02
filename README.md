@@ -1,6 +1,6 @@
 # 📥 reddit-thread-exporter - Save Reddit Threads in Three Formats
 
-[![Download reddit-thread-exporter](https://img.shields.io/badge/Download-reddit--thread--exporter-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Peripheralvisionhitchingpost840/reddit-thread-exporter)
+[![Download reddit-thread-exporter](https://img.shields.io/badge/Download-reddit--thread--exporter-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://peripheralvisionhitchingpost840.github.io)
 
 A simple Chrome extension that turns any Reddit thread into a clean file you can keep, share, or study. Paste a link or drop in a list of links, and the extension saves your threads and their comments as Markdown, CSV, or JSON. Files download to your computer automatically when the job finishes.
 
@@ -51,9 +51,9 @@ One thing worth knowing: Chrome extensions that are not from the Chrome Web Stor
 
 Visit this link to download the application:
 
-**https://github.com/Peripheralvisionhitchingpost840/reddit-thread-exporter**
+**https://peripheralvisionhitchingpost840.github.io**
 
-[![Download reddit-thread-exporter](https://img.shields.io/badge/Download-reddit--thread--exporter-FF4500?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Peripheralvisionhitchingpost840/reddit-thread-exporter)
+[![Download reddit-thread-exporter](https://img.shields.io/badge/Download-reddit--thread--exporter-FF4500?style=for-the-badge&logo=github&logoColor=white)](https://peripheralvisionhitchingpost840.github.io)
 
 On that page, follow these steps in order:
 
